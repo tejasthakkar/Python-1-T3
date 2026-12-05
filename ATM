@@ -1,39 +1,56 @@
 class Atm:
     def __init__(self):
-        self.pin = ""
-        self.balance = 0
+        self.pin=""
+        self.balance=int(input("Enter Initial Balance: "))
         self.menu()
-        
     def menu(self):
-        user_input = input(""" Hi How can i help you?
+        user_input=int(input("""
+        Hi How can i help you?
         1. Press 1 to create pin
         2. Press 2 to change pin
         3. Press 3 to check balance
-        4. Press 4 to withdraw""")
-        if user_input=="1":
-            self.create_pin()
-        elif user_input=="2":
+        4. Press 4 to withdraw
+        5. Anything else to exit"""))
+        if user_input==1:
+            self.crete_pin()
+        elif user_input==2:
             self.change_pin()
-        elif user_input=='3':
+        elif user_input==3:
             self.check_balance()
-        elif user_input=='4':
+        elif user_input==4:
             self.withdraw()
         else:
             exit()
     def create_pin(self):
-        user_pin = input("Enter New Pin:")
+        user_pin=input("Enter your pin:")
         self.pin = user_pin
-        user_balance = int(input("Enter Initial Balance:"))
-        self.balance = user_balance
-        print("Pin Created Successfully !!!")
+        print("Pin Created Successfully!!!")
         self.menu()
     def change_pin(self):
-        old_pin = input("Enter your old Pin:")
-        if old_pin == self.pin:
-            new_pin = input("Enter New Pin:")
-            self.pin = new_pin
-            print("Pin changed Successfully !!!")
+        old_pin=input("Enter Old Pin: ")
+        if old_pin==self.pin:
+            new_pin=input("Enter New Pin:")
+            print("Pin Changed Successfully!!!")
         else:
-            print("Incorrect Pin")
+            print("Plese Enter Correct Pin")
+        self.menu()
+    def check_balance(self):
+        user_pin=input("Enter your Pin:")
+        if user_pin == self.pin:
+            print("Your Balance is: ",self.balance)
+        else:
+            print("Please Enter Correct Pin")
+        self.menu()
+    def withdraw(self):
+        user_pin=input("Enter your Pin: ")
+        if user_pin==self.pin:
+            amount=int(input("Enter Amount to withdraw: "))
+            if amount <=self.balance:
+                self.balance = self.balance - amount
+                print("Withdrawl Successful. Balance is: ",self.balance)
+            else:
+                print("Withdrawl amount is higher than Balance.")
+        else:
+            print("Please enter correct pin")
         self.menu()
         
