@@ -10,15 +10,18 @@ class Atm:
         2. Press 2 to change pin
         3. Press 3 to check balance
         4. Press 4 to withdraw
-        5. Anything else to exit"""))
+        5. Press 5 to deposit
+        6. Anything else to exit"""))
         if user_input==1:
-            self.crete_pin()
+            self.create_pin()
         elif user_input==2:
             self.change_pin()
         elif user_input==3:
             self.check_balance()
         elif user_input==4:
             self.withdraw()
+        elif user_input==5:
+            self.deposit()
         else:
             exit()
     def create_pin(self):
@@ -30,6 +33,7 @@ class Atm:
         old_pin=input("Enter Old Pin: ")
         if old_pin==self.pin:
             new_pin=input("Enter New Pin:")
+            self.pin=new_pin
             print("Pin Changed Successfully!!!")
         else:
             print("Plese Enter Correct Pin")
@@ -53,4 +57,14 @@ class Atm:
         else:
             print("Please enter correct pin")
         self.menu()
+    def deposit(self):
+        user_pin=input("Enter your pin: ")
+        if user_pin==self.pin:
+            d = int(input("Enter Amount to deposit: "))
+            self.balance+=d
+            print("Deposit Successful. Balance is: ",self.balance)
+        else:
+            print("Please enter correct pin")
+        self.menu()
+        
         
