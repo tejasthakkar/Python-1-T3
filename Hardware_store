@@ -1,1 +1,37 @@
+class Bill:
+    # Shared dictionary to store selected items and their sub-totals
+    purchased_items = {}
+    def __init__(self):
+        self.inventory = {
+            "HDD": 5000,
+            "RAM": 2000,
+            "Printer": 6000,
+            "Pendrive": 800
+        }
+        print("--- Welcome to the Hardware Store ---")
+        self.select_items()
+
+    def select_items(self):
+        self.total=0
+        for item, price in self.inventory.items():
+            choice = input(f"\nDo you wish to purchase {item} (Unit Price: ₹{price})? (Y/N): ").strip().upper()
+            if choice == 'Y':
+                qty = int(input(f"Enter quantity for {item}:")) 
+                sub_total = price * qty
+                self.total=self.total+sub_total
+                Bill.purchased_items[item] = {
+                    "unit_price": price,
+                    "quantity": qty,
+                    "sub_total": sub_total
+                }
+
+    def display_summary(self):
+        print("\n--- Selected Items & Sub-totals ---")
+        if not Bill.purchased_items:
+            print("No items were selected.")
+        else:
+            for item, details in Bill.purchased_items.items():
+                print(f"{item}: {details['quantity']} x ₹{details['unit_price']} 
+                = ₹{details['sub_total']}")
+            print("Total Bill: ",self.total)    
 
