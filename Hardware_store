@@ -31,7 +31,7 @@ class Bill:
             print("No items were selected.")
         else:
             for item, details in Bill.purchased_items.items():
-                print(f"{item}: {details['quantity']} x ₹{details['unit_price']} 
-                = ₹{details['sub_total']}")
-            print("Total Bill: ",self.total)    
-
+                print(f"{item}: {details['quantity']} x ₹{details['unit_price']} = ₹{details['sub_total']}")
+            print("Total Bill: ",self.total) 
+obj=Bill()
+obj.display_summary()
